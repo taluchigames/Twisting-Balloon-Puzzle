@@ -15,7 +15,7 @@ public class LevelManager : MonoBehaviour
     /// <summary>
     /// Sahnede yeni bir ok yaratıldığında çağrılır (Ok sayısını artırır).
     /// </summary>
-    public void RegisterArrow(Arrow arrow)
+    public void RegisterSnake(Snake snake)
     {
         _activeArrowCount++;
         arrow.OnEscaped += HandleArrowEscaped; // Ok kaçtığında haber ver

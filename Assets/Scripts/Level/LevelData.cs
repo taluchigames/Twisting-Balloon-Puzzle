@@ -13,7 +13,7 @@ public class LevelData : ScriptableObject
 [System.Serializable]
 public struct ArrowSpawnData
 {
-    public ArrowDirection direction;
+    public MoveDirection direction;
     public Vector2Int coordinate;
 
     // Artık int length kullanmıyoruz, onun yerine okun gövde düğümlerini tutuyoruz

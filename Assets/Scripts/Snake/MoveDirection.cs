@@ -1,7 +1,7 @@
 /// <summary>
-/// Arrow'un bakabileceği yönler.
+/// Snake'in hareket edebileceği yönler.
 /// </summary>
-public enum ArrowDirection
+public enum MoveDirection
 {
     Up,
     Down,

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 [RequireComponent(typeof(LineRenderer))]
 [RequireComponent(typeof(EdgeCollider2D))] // Çizgiye tam oturan tıklama kutusu için şart!
-public class ArrowView : GridObjectView<Arrow>
+public class ArrowView : GridObjectView<Snake>
 {
     private LineRenderer lineRenderer;
     private EdgeCollider2D edgeCollider;
@@ -12,7 +12,7 @@ public class ArrowView : GridObjectView<Arrow>
     [Header("Görsel Ayarlar")]
     [SerializeField] private float lineWidth = 0.2f;
 
-    public override void Initialize(Arrow model)
+    public override void Initialize(Snake model)
     {
         base.Initialize(model);
 
