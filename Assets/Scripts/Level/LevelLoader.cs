@@ -1,27 +1,34 @@
 using UnityEngine;
 
-/// <summary>
-/// Level yükleme işlemlerinden sorumludur.
-/// Şimdilik test amaçlı sabit bir level oluşturur.
-/// </summary>
 public class LevelLoader : MonoBehaviour
 {
-    [SerializeField]
-    private ArrowFactory arrowFactory;
+    [SerializeField] private ArrowFactory arrowFactory;
+    [SerializeField] private LevelData currentLevelData;
 
     private void Start()
     {
-        LoadTestLevel();
+        if (currentLevelData != null)
+        {
+            LoadLevel(currentLevelData);
+        }
+        else
+        {
+            Debug.LogError("Yüklenecek LevelData atanmadı!");
+        }
     }
 
-    private void LoadTestLevel()
+    public void LoadLevel(LevelData levelData)
     {
-        arrowFactory.CreateArrow(ArrowDirection.Right, 1, 1);
+        foreach (var arrowData in levelData.arrows)
+        {
+            // arrowData.length YERİNE arrowData.pathNodes gönderiyoruz!
+            ArrowView arrowView = arrowFactory.CreateArrow(arrowData.direction, arrowData.coordinate.x, arrowData.coordinate.y, arrowData.pathNodes);
 
-        arrowFactory.CreateArrow(ArrowDirection.Up, 3, 2);
-
-        arrowFactory.CreateArrow(ArrowDirection.Left, 5, 5);
-
-        arrowFactory.CreateArrow(ArrowDirection.Down, 6, 1);
+            if (arrowView != null && LevelManager.Instance != null)
+            {
+                LevelManager.Instance.RegisterArrow(arrowView.Model);
+            }
+        }
+        Debug.Log("Bölüm yüklendi. Kıvrımlı oklar aktif.");
     }
 }

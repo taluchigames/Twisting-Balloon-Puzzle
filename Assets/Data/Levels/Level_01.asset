@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56c062fb7041d9d429ba852735fc7fea, type: 3}
+  m_Name: Level_01
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  width: 8
+  height: 8
+  arrows:
+  - direction: 3
+    coordinate: {x: 1, y: 4}
+    length: 1
+  - direction: 0
+    coordinate: {x: 2, y: 3}
+    length: 2
+  - direction: 2
+    coordinate: {x: 3, y: 2}
+    length: 3
+  - direction: 1
+    coordinate: {x: 4, y: 1}
+    length: 4

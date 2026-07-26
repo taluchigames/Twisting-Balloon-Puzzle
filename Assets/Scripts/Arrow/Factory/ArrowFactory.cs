@@ -1,44 +1,33 @@
 using UnityEngine;
+using System.Collections.Generic; // Liste yapısı için gereken kütüphane
 
-/// <summary>
-/// Arrow oluşturma işlemlerinden sorumludur.
-/// </summary>
 public class ArrowFactory : MonoBehaviour
 {
-    [Header("References")]
+    [SerializeField] private ArrowView arrowPrefab;
 
-
-    [SerializeField]
-    private ArrowView arrowPrefab;
-
-    [SerializeField]
-    private GridManager gridManager;
-
-    public ArrowView CreateArrow(ArrowDirection direction, int x, int y)
+    public ArrowView CreateArrow(ArrowDirection direction, int x, int y, List<Vector2Int> pathNodes = null)
     {
-        Cell cell = gridManager.GetCell(x, y);
+        Cell cell = GridManager.Instance.GetCell(x, y);
+        if (cell == null) return null;
 
-        if (cell == null)
+        // Eğer pathNodes boş gelirse, okun en azından kendi başı (0,0) olsun
+        if (pathNodes == null || pathNodes.Count == 0)
         {
-            Debug.LogError($"Cell bulunamadı: ({x}, {y})");
-            return null;
+            pathNodes = new List<Vector2Int> { Vector2Int.zero };
         }
 
-        Arrow model = new Arrow(direction);
+        // Yeni modele uygun yaratım
+        Arrow arrowModel = new Arrow(direction, pathNodes);
+        
+        arrowModel.SetCell(cell); 
+        foreach (var c in arrowModel.GetOccupiedCells())
+        {
+            c.SetObject(arrowModel);
+        }
 
-        cell.SetObject(model);
+        ArrowView arrowView = Instantiate(arrowPrefab);
+        arrowView.Initialize(arrowModel);
 
-        Vector3 worldPosition = gridManager.GridToWorldPosition(x, y);
-
-        ArrowView view = Instantiate(
-            arrowPrefab,
-            worldPosition,
-            Quaternion.identity);
-
-        view.Initialize(model);
-
-        return view;
+        return arrowView;
     }
-
 }
-

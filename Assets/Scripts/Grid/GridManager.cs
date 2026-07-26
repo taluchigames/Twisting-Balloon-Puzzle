@@ -7,8 +7,11 @@ using UnityEngine;
 /// </summary>
 public class GridManager : MonoBehaviour
 {
+    public static GridManager Instance { get; private set; }
+
     [Header("Grid Settings")]
     private Cell[,] cells;
+
     [SerializeField]
     [Min(1)]
     private int width = 8;
@@ -39,6 +42,17 @@ public class GridManager : MonoBehaviour
 
     private void Awake()
     {
+        // Singleton Kurulumu
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         ValidateGrid();
         CreateGrid();
     }
@@ -78,6 +92,8 @@ public class GridManager : MonoBehaviour
         }
 
         Debug.Log($"Grid oluşturuldu. Boyut: {width} x {height}");
+
+        CenterCameraToGrid();
     }
     public bool IsValidPosition(int x, int y)
     {
@@ -123,5 +139,43 @@ public class GridManager : MonoBehaviour
 
             Gizmos.DrawLine(start, end);
         }
+    }
+
+    /// <summary>
+    /// Kamerayı oluşturulan Grid'in tam merkezine ve boyutuna göre otomatik ayarlar.
+    /// </summary>
+    private void CenterCameraToGrid()
+    {
+        Camera mainCam = Camera.main;
+        if (mainCam == null) return;
+
+        // Grid'in merkez koordinatlarını bul (Genişliğin ve Yüksekliğin yarısı)
+        float centerX = (width * cellSize) / 2f;
+        float centerY = (height * cellSize) / 2f;
+
+        // Kamerayı merkeze taşı (Z ekseni -10'da kalmalı ki sahneyi görebilsin)
+        // Not: x ve y için yarım hücre (cellSize/2) ofseti çıkarıyoruz çünkü 
+        // 0,0 noktası hücrenin merkezi değil, sol alt köşesidir.
+        mainCam.transform.position = new Vector3(centerX, centerY, -10f);
+
+        // Ekranın en ve boy oranına göre (Aspect Ratio) kameranın yakınlığını (Orthographic Size) ayarla
+        float screenRatio = (float)Screen.width / Screen.height;
+        float targetRatio = width / (float)height;
+
+        float padding = 2f; // Kenarlarda ne kadar boşluk kalacağı (Unity birimi)
+
+        if (screenRatio >= targetRatio)
+        {
+            // Ekran grid'den daha genişse, yüksekliğe göre hizala
+            mainCam.orthographicSize = (height * cellSize / 2f) + padding;
+        }
+        else
+        {
+            // Ekran dar ise (Mobil cihazlar genellikle böyledir), genişliğe göre hizala
+            float differenceInSize = targetRatio / screenRatio;
+            mainCam.orthographicSize = (height * cellSize / 2f * differenceInSize) + padding;
+        }
+
+        Debug.Log("Kamera Grid merkezine hizalandı.");
     }
 }
